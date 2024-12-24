@@ -3,7 +3,7 @@
 this wiki explains how to use Modbuttons' several classes and functions
 
 * setup
-* buttons
+* [buttons](https://github.com/yetyeeter1337/Modbuttons/wiki/Button)
 * sliders
 * dials
 * other functions
