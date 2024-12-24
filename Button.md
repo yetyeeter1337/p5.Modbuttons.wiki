@@ -73,7 +73,9 @@ x,y is the center of the circle in circle mode
 
 `render()`
 
- defines how the button looks, made to be overwritten
+ defines how the button looks
+
+ this function is intended to be overwritten
 
 `check()`
 
