@@ -5,10 +5,6 @@ Modbuttons contains multiple standalone functions as well, used for managing but
 
 ***
 
-`updateButtons()`
-
-  updates all buttons, must be run once per frame in order for Modbuttons to function
-
 `Slerp(start, stop, amt)`
 
   a simple modification of [the p5js lerp function](https://p5js.org/reference/p5/lerp/) which is has its amt parameter clamped between 0 and 1
@@ -32,3 +28,17 @@ Modbuttons contains multiple standalone functions as well, used for managing but
 `disableAllButtons()`
 
   hides and disables all buttons
+
+### miscellaneous 
+***
+
+all buttons and subclasses are placed in the array `p5.prototype.buttons` when they are created
+
+allows several functions, including `p5.prototype.updateButtons()`, to run
+
+
+`p5.prototype.updateButtons()`
+
+  updates all buttons, automatically run after `draw()`
+
+  you do not need to run this function yourself, if you need to draw or update a button early, use its `draw()` and/or 'update()` function instead
