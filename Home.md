@@ -4,6 +4,6 @@ this wiki explains how to use Modbuttons' several classes and functions
 
 * [setup](https://github.com/yetyeeter1337/Modbuttons/wiki/Setup)
 * [buttons](https://github.com/yetyeeter1337/Modbuttons/wiki/Button)
-* sliders
+* [sliders](https://github.com/yetyeeter1337/Modbuttons/wiki/Sliders)
 * dials
 * [other functions](https://github.com/yetyeeter1337/Modbuttons/wiki/Other-Functions)
