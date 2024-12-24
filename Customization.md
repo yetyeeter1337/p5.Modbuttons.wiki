@@ -1,16 +1,16 @@
 ## Customization
 
-Modbuttons is designed around customizable, and as such much of it is intended to be modified
+Modbuttons is designed around being customizable, and as such much of it is intended to be modified.
 
-this page is intended to go over how to customize buttons, however, this is not a strict guide
+This page is intended to go over how to customize buttons, however, this is not a strict guide.
 
-if you know what you're doing, customizing Modbuttons should (hopefully) be fairly intuitive
+If you know what you're doing, customizing Modbuttons should (hopefully) be fairly intuitive.
 
 
 ### modifying a button (tutorial)
 ***
 
-buttons can be created outside or inside of `setup()`, they should only be created once
+Buttons can be created outside or inside of `setup()`, they should only be created once.
 
 ```js
 let testButton = new Button("box", 100, 100)
@@ -20,9 +20,9 @@ let testButton = new Button("box", 100, 100)
 
 So you've created a button, great, but it looks... really boring. How do we fix that?
 
-to change the look of the button, we can change the button's `render` function
+To change the look of the button, we can change the button's `render` function.
 
-by default, the button's render function looks like this:
+By default, the button's render function looks like this:
 
 ```js
    if(this.type == "BOX"){
@@ -37,20 +37,20 @@ by default, the button's render function looks like this:
       circle(this.x, this.y, this.radius * 2)
     }
 ```
-all its doing is drawing a rectangle or a circle depending on the mode, this is mostly intended as a placeholder
+All its doing is drawing a rectangle or a circle depending on the mode, this is mostly intended as a placeholder.
 
-unless you are going to be changing the button's type during execution, we really don't need to care about the mode
+Unless you are going to be changing the button's type during execution, we don't really need to care about the mode.
 
-all buttons are just objects, so to change `render`, we just need to assign it a new function
+All buttons are just objects, so to change `render`, we just need to assign it a new function.
 
 ```js
 testButton.render = function(){
   // new code goes in here
 }
 ```
-in any of the button's functions, all of the button's values can be accessed using the `this` keyword
+In any of the button's functions, all of the button's values can be accessed using the `this` keyword.
 
-lets put the button's default box rendering code into the render function so we can see it
+Lets put the button's default box rendering code into the render function so we can actually see it.
 
 ```js
 testButton.render = function(){
@@ -60,32 +60,32 @@ testButton.render = function(){
   rect(this.x, this.y, this.width, this.height)
 }
 ```
-great! you've made a custom render function, but it still looks exactly the same.
+Great! You've made a custom render function, but it still looks exactly the same.
 
-### custom values
+### Custom Values
 ***
 
-lets change the width and height
+Lets change the width and height.
 
 ```js
 testButton.width = 120
 testButton.height = 40
 ```
 
-it should now look like this:
+Your button should now look like this:
 
 ![image](https://github.com/user-attachments/assets/3e087502-74db-42b4-9374-91c866929b4c)
 
-since buttons are just objects, we can add whatever value to them we want
+Since buttons are just objects, we can add whatever value to them we want.
 
-lets add a text value
+Lets add a text value:
 ```js
 testButton.text = "BUTTON!1!!"
 ```
 
-the button is now storing a text value, but it isn't doing anything with it, lets fix that
+The button is now storing a text value, but it isn't actually doing anything with it, lets fix that.
 
-in `testButton.render`, add the following code:
+In `testButton.render`, add the following code:
 ```js
 testButton.render = function(){
   // the rest of the code
@@ -98,11 +98,11 @@ testButton.render = function(){
 }
 ```
 
-and now it should look like this:
+And now it should look like this:
 
 ![image](https://github.com/user-attachments/assets/04b86664-898d-4513-b1ea-773222deea3e)
 
-generally, its good practice to make value to you might want to change a variable, so lets do that
+Generally, it's good practice to make value to you might want to change a variable, so lets do that.
 ```js
 testButton.textSize = 15
 testButton.textColor = [0,0,0] // color objects can only be created within setup, but p5js also accepts arrays for colors
@@ -118,18 +118,18 @@ testButton.render = function(){
 }
 ```
 
-### detecting when hovered and/or pressed
+### Detecting When Hovered and/or Pressed
 ***
 
-our button still is unresponsive to pressing or hovering
+Our button still is unresponsive to pressing or hovering.
 
-buttons include a `pressed` and `hover` value, which indicate whether the user is pressing or hovering over the button
+Buttons include a `pressed` and `hover` value, which indicate whether the user is pressing or hovering over the button.
 
 they also include several "event" functions: `onHoverBegin()` `onHoverEnd()` `onPressBegin()` `onPressEnd()`
 
-these automatically run whenever their events happen
+These automatically run whenever their events happen.
 
-lets make the button change color when hovered using `onHoverBegin()` and `onHoverEnd()`
+Lets make the button change color when hovered using `onHoverBegin()` and `onHoverEnd()`
 ```js
 testButton.onHoverBegin = function(){
   cursor(HAND) // sets the mouse cursor to the hand image
@@ -144,21 +144,21 @@ testButton.onHoverEnd = function(){
 }
 ```
 
-the button should now look like this when hovered:
+The button should now look like this when hovered:
 
 ![image](https://github.com/user-attachments/assets/6bc8ae56-a07b-4943-aa97-944e648fa55a)
 
-### animated effects
+### Animated Effects
 ***
 
 **WIP**
 
 tips:
 
-  store the current value of any values/colors you want to animate during the event function, and then use `Clerp` in the `render` function to lerp between that value and and the destination value.
- this will prevent animations from looking choppy if they are interrupted before they are finished
+  Store the current value of any values/colors you want to animate during the event function, and then use `Clerp` in the `render` function to lerp between that value and and the destination value.
+ This will prevent animations from looking choppy if they are interrupted before they are finished.
 
-example:
+Example:
 ```js
 testButton.Pfill = testButton.fill
 
@@ -191,4 +191,4 @@ testButton.onHoverEnd = function(){
 }
 ```
 
-this will make the button fade between the two colors when hovered/unhovered
+This will make the button fade between the two colors when hovered/unhovered.
