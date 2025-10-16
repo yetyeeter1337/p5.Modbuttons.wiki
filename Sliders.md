@@ -36,6 +36,8 @@ sliders have a different `check` function and default `render` function
 
   how many segments the slider can go between, evenly divided
 
+**NOTE:** `width`, `height`, and `radius` affect the size of the slider's selectable part
+
 
 ***
 
