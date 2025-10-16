@@ -27,7 +27,7 @@ x,y is the center of the circle in circle mode
 
 `height`: num
 
- used in box mode, self explanatory
+ used in box mode, sets the width and height of the button
 
 `radius`: num
  
